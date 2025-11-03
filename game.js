@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 // paper-game.js — ultra-simple paper trading loop
 
+// Good use of a different variety of imports, making it a cool concept
 import YahooFinance from "yahoo-finance2";
 import readline from "node:readline/promises";
 import { stdin as input, stdout as output } from "node:process";
 
+// Consider moving the config data into a seperate config file
 // ------------------ Config & State ------------------
 const STARTING_BALANCE = 50_000;
 const yahooFinance = new YahooFinance({ suppressNotices: ["yahooSurvey"] });
@@ -16,6 +18,7 @@ let balance = STARTING_BALANCE;
  */
 const portfolio = Object.create(null);
 
+// Good job having helper functions to keep the code organized
 // ------------------ Helpers ------------------
 function isMultipleOf5(n) {
   return Number.isInteger(n) && n > 0 && n % 5 === 0;
@@ -73,7 +76,7 @@ function showBalanceAndHoldings() {
   }
   console.log("");
 }
-
+// Super nit picky but I think it would be good code organization to split up the actions into separate files
 // ------------------ Actions ------------------
 async function actionBuy(rl) {
   const sym = (await rl.question("Symbol to BUY: ")).trim().toUpperCase();
@@ -91,6 +94,7 @@ async function actionBuy(rl) {
     return;
   }
 
+  //Good use of try-catch for error handling
   try {
     const q = await getBasicQuote(sym);
     const cost = q.price * qty;
@@ -112,6 +116,7 @@ async function actionBuy(rl) {
     console.log("Buy failed:", err?.message || err);
   }
 }
+
 
 async function actionSell(rl) {
   const sym = (await rl.question("Stock Symbol to SELL (ex: AAPL, NVDA): ")).trim().toUpperCase();
@@ -165,6 +170,7 @@ async function actionViewStock(rl) {
   }
 }
 
+// Very clean main loop: Great job!
 // ------------------ Main Loop ------------------
 (async function main() {
   const rl = readline.createInterface({ input, output, terminal: true });

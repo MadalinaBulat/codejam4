@@ -3,6 +3,7 @@
 import YahooFinance from "yahoo-finance2";
 import chalk from "chalk";
 
+// Appreciated the note below, good idea on adding little warnings like this one
 // Note: yahoo-finance2 recommends Node >= 22. If you're on Node 20, it may still work,
 // but you might see warnings or occasional weirdness.
 const yahooFinance = new YahooFinance({
@@ -119,6 +120,7 @@ async function fetchPrices(symbolList, displayMode = "individual") {
   }
 }
 
+// I love the messages, made it very entertaining
 function analystQuote(symbol, pe, fiftyDayAverage, price) {
   console.log(
     "\n" + chalk.blue.bold(`Seth & Matt’s Analyst Quote for ${symbol} (Buy, Sell, Hold)`)
